@@ -18,6 +18,16 @@ The seven receipts total **378 Rupees**. Area 5 pays on the successful retry aft
 
 The recording shows 114/61 Fuel before Area 2 and 102/61 before Area 4. The next team level raises it to 156/62 before Area 5. After the free Dispatch and the six-Fuel retry, Area 6 shows 150/62 and Area 7 shows 144/62. The balances imply a starting wallet of 60/60 if the first clear costs six Fuel and grants the displayed 60-Fuel level-up award. Team-level crossings fall on Areas 1, 4 and 7. The underlying team XP awards are unknown. [Area 2 preparation](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=4s) · [Area 4](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=245s) · [After Dispatch](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=452s) · [Area 7](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=608s)
 
+## First guided recruit
+
+After the Area 3 victory, the guide sends the Captain to the Suspicious Shop and introduces the Lottery Mouse. The Recruit screen displays a balance of 30 Manda, a price of 30 and zero in the other two counters. The player performs the fishing-style recruitment minigame. The result identifies the level-one, two-star Wandering Fighter Scar, an Ice Offense Hunter. He joins before Area 4. These screens establish one result and its displayed price. The underlying draw odds and whether the server guaranteed Scar remain unknown. [Referral](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=120s) · [Recruit quote](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=164s) · [Scar result](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=192s)
+
+## First Gym visit
+
+After Area 7, Westfield trains the Captain with a separate red-capped, sunglasses-wearing partner showing max level, the Fire icon and Strength 0. The advancement screen shows the same partner portrait again. The visible Captain goes from one star, level 27 and Strength 556 to level 30 and Strength 586, then to two stars, level 1 and Strength 799. Both tutorial quotes are zero Rupees. [Training](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=744s) · [Advancement](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=790s)
+
+The portrait matches the decoded original `C902_TH → C902_THN → NRXO56` in `C902.jet` (SHA-256 `2b7d9c46eb402687f0a048c632e099b175bddba8328344af55adba970b3295ec`). The reference text identifies 902 as the two-star Trainer. The match establishes the artwork. The tutorial partner’s wire ID, supplied rank, delivery and replacement between actions still need verification. [Trainer catalogue](../hunters/catalogue/902.md)
+
 ## Snowfields scenery
 
 The September 2019 footage shows a red-rock arch on the area map and snow-covered red cliffs behind preparation and combat. The original `ST003.jet` contains all three views. Its map animation is `ST003BG` (sprite `ST003_BG`), its preparation art is `STI003B` (sprite `STI003B_01`), and its battle layers are `STI003_A1` through `STI003_E1`. The pack SHA-256 is `a58c3a55a0b89c4beaf73bc46babac9b837874c5dabad88bc1b7c099fcd87e61`. Multiple rows in the original environment table use the same `STI003` prefix. The Server uses row 3 as a reconstruction choice. The footage identifies the art family more precisely than the selector. [Area map](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=4s) · [Preparation](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=58s) · [Battle](https://www.youtube.com/watch?v=gMKUEl3xf-k&t=465s)
