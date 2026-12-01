@@ -25,8 +25,11 @@ class Snapshots(unittest.TestCase):
     self.assertEqual({k for k in row if row[k]!=before[k]},{'class','confidence','method'})
    else:
     self.assertEqual(row,before)
+  hermes=next(r for r in data['datasets']['hunter_level_one_panels'] if r['hunter']=='Hermes')
+  self.assertEqual([hermes[k] for k in ('level','stars','hp','atk','def','attack_speed','filename_date')],[1,3,637,507,358,8,'2019-04-25'])
+  self.assertIsNone(hermes['upload_month'])
   turns=data['datasets']['snowfields_gameplay']
-  self.assertEqual([(r['protagonist_hp'],r['tyltyl_hp'],r['collected_rupees']) for r in turns],[(173,156,56),(175,157,54),(177,158,54)])
+  self.assertEqual([(r['protagonist_hp'],r['tyltyl_hp'],r['collected_rupees']) for r in turns],[(173,156,56),(175,157,54),(177,158,54),(179,159,54),(222,180,56),(224,181,52),(224,181,52)])
   quotes=data['datasets']['historical_market_quotes']
   akasha=[(r['era'],r['quantity'],r['lot_price']) for r in quotes if r['item']=='Akasha Trace']
   self.assertEqual(akasha,[('Blustone 1',2,150),('Blustone 1',4,300),('Blustone 1',5,375),('Blustone 2',5,375)])

@@ -1,5 +1,12 @@
-# Findings by system
+# Research archive
 
-Hunters includes identities, stats, skills, battle mechanics and contamination controls. Campaign includes stage/area/progression behavior. Episodes includes story and fixed-party mechanics. Economy includes rewards, prices, currency and recruitment. Equipment includes upgrades and jewel claims. Systems includes arena, fishing, mirage and training. Resources covers CDN/LevelDB/UI; protocol covers native transport and parser contracts; revival holds cross-system milestones.
+For gameplay values, start with the [dataset index](../catalog/README.md). The [balance research report](balance-research-2026-11-23.md) traces Hunter growth, expedition payouts, shop offers and combat observations back to original footage and captures.
 
-These documents preserve dated experiments and disproven hypotheses. Their original evidence tags and chronology are retained. Use current continuation guidance for runtime state; do not treat an old successful experiment as proof of present deployment.
+| Research question | Evidence files |
+| --- | --- |
+| Hunter stats, skills and gear | [Hunters](hunters/) · [Panel and archive research](hunters/base-stats-visual-hunt/) |
+| Stages, settlement and story | [Campaign](campaign/) · [Episodes](episodes/) · [Gameplay observations](gameplay/) |
+| Currency, items and game modes | [Economy](economy/) · [Arena, Fishing, Guild and Training](systems/) |
+| Client and replica behavior | [Resources](resources/) · [Protocol](protocol/) · [Revival experiments](revival/) |
+
+Dated research retains its original hypotheses and corrections. For claim labels and treatment of unknowns, see the [evidence rules](../docs/EVIDENCE.md).

@@ -39,7 +39,50 @@ def build_balance_observations():
                 else:
                     row.update(counts_as_base_stat=False, gear_state=None, client_build=None)
                 records.append(row)
+        if destination == 'datasets/campaign/snowfields-gameplay.json':
+            records.extend(later_snowfields_rows())
+        if destination == 'datasets/hunters/level-one-panels.json':
+            records.append(hermes_level_one_panel())
         save(destination, records, newline='\n')
+
+def hermes_level_one_panel():
+    observation = next(row for row in load('datasets/gameplay/balance-observations.json')
+                       if row['id'] == 'hermes-3star-l1')
+    values = observation['values']
+    source = observation['sources'][0]
+    return {
+        'id': observation['id'], 'hunter': 'Hermes', 'era': observation['era'],
+        'upload_month': None, 'filename_date': observation['source_date'],
+        'level': values['level'], 'stars': values['stars'], 'hp': values['hp'], 'atk': values['atk'],
+        'def': values['defense'], 'attack_speed': values['speed'], 'strength': None,
+        'detail_url': None, 'strength_url': None, 'transcript_path': source['transcript_path'],
+        'transcript_line': source['transcript_line'], 'provenance': source['provenance'],
+        'counts_as_base_stat': False, 'gear_state': values['gear_state'], 'client_build': None,
+    }
+
+def later_snowfields_rows():
+    entries = 'findings/campaign/snowfields-entry-quotes-2026-12-01.json'
+    followup = {row['id']: row for row in load('datasets/gameplay/balance-observations.json')}
+    for index, entry in enumerate(load(entries)):
+        area = entry['area']
+        key = f'snowfields-area{area}'
+        battle = followup[key + '-battle-hp']
+        clear = followup[key + '-first-clear']
+        roster = battle['values']
+        hp = dict(zip(roster['party'], roster['full_battle_hp'], strict=True))
+        levels = dict(zip(roster['party'], roster['hunter_levels'], strict=True))
+        yield {
+            'id': f'snowfields-{area}', 'era': battle['era'], 'footage_month': battle['source_date'],
+            'area': area, 'entry_level': None, 'entry_levels': levels,
+            'protagonist_hp': hp['Protagonist'], 'tyltyl_hp': hp['Tyltyl'], 'scar_hp': hp['Scar'],
+            'fuel': entry['fuel'], 'hunter_levels_gained': None,
+            'collected_rupees': clear['values']['settled_rupees'],
+            'formation_url': entry['formation_url'], 'spawn_url': battle['sources'][0]['url'],
+            'result_url': clear['sources'][-1]['url'],
+            'counts_as_base_stat': False, 'gear_state': None, 'client_build': None,
+            'provenance': provenance(entries, f'/{index}', 'COMMUNITY-SOURCED'),
+            'battle': {'provenance': battle['provenance']}, 'clear': {'provenance': clear['provenance']},
+        }
 
 def build_followup_observations():
     source = 'findings/gameplay/balance-observations-2026-11-23.json'

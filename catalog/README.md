@@ -1,21 +1,14 @@
-# Dataset index
+# Machine-readable data
 
-Primary keys use character-reference IDs, never owned-instance IDs.
+Use character reference IDs for catalogue joins. Owned-instance IDs identify a player's individual Hunters. Stage IDs, story-node IDs and shop observation IDs belong to separate tables.
 
-- [Hunter identities](../datasets/hunters/identities.json): 121 catalogue rows, including non-card variants, with field-level evidence.
-- [Hunter stat observations](../datasets/hunters/stat-observations.json): historical 2019 numeric display values; unknown level, rank and gear remain explicit.
-- [Hunter skill reference](../datasets/hunters/skill-reference.json): original formulas and symbolic placeholders, without fabricated magnitude values.
-- [Monster identities](../datasets/monsters/identities.json): art identities; original combat stats remain unknown.
-- [Campaign identifiers](../datasets/campaign/stage-identifiers.json): analytics enumeration; not recovered stage balance.
-- [Episode graph](../datasets/episodes/story-graph.json): original story graph and battle-link metadata.
-- [Episode rewards](../datasets/economy/episode-rewards.json): original reward IDs/quantities; server settlement mappings are separate policy.
-- [Hunter gear identities](../datasets/equipment/hunter-gear-identities.json): named weapon/armor/accessory associations.
-- [Equipment observations](../datasets/equipment/GEAR.md): preserved numeric evidence and methodology.
-- [Snowfields gameplay](../datasets/campaign/snowfields-gameplay.json) records three early clears, battle HP, Fuel and Rupees.
-- [Level-one Hunter panels](../datasets/hunters/level-one-panels.json) preserve era, upload month and timestamped footage.
-- [Historical Market quotes](../datasets/economy/market-quotes.json) record dated lot prices by shop and currency.
-- [Follow-up observations](../datasets/gameplay/balance-observations.json) cover Hunter growth, repeated expeditions, Market stock and combat timing.
-- [November balance evidence and open research](../findings/balance-research-2026-11-23.md) explains the archive correction and remaining gaps.
-- [Coverage](coverage.json): generated counts; consult historical field-coverage findings for stricter base-stat completeness.
+| Question | Files | How to read them |
+| --- | --- | --- |
+| What did the starting party earn and spend? | [Snowfields 1–7](../datasets/campaign/snowfields-gameplay.json) · [Stage identifiers](../datasets/campaign/stage-identifiers.json) | One observed first victory per area. Fuel is the entry quote. HP is full battle HP before contact. |
+| What did a Hunter actually show? | [Level-one video panels](../datasets/hunters/level-one-panels.json) · [Follow-up readings](../datasets/gameplay/balance-observations.json) | Check era, Hunter, rank, level and gear. Follow-up rows also cover dispatch, combat timing and shop stock. |
+| Who is this Hunter and what can they do? | [Identities](../datasets/hunters/identities.json) · [Skills](../datasets/hunters/skill-reference.json) · [Equipment](../datasets/equipment/hunter-gear-identities.json) | Core stat fields can be unknown. Skill records preserve symbolic formulas. |
+| How do Hunters compare in the 2019 archive? | [Archived stat observations](../datasets/hunters/stat-observations.json) | Historical display units. Level and equipment are unknown. |
+| What did an item cost? | [Market quotes](../datasets/economy/market-quotes.json) | Group by era, shop and currency. Divide the total by quantity only when the quantity is known. |
+| What happens in an Episode? | [Story graph](../datasets/episodes/story-graph.json) · [Rewards](../datasets/economy/episode-rewards.json) · [Monster identities](../datasets/monsters/identities.json) | Story nodes carry original reward identifiers. Monster identities map to art packages. |
 
-The legacy catalogue under legacy-catalogue-data/ and per-entity Markdown retains richer commentary and citations. New JSON does not override conflicting claims in that commentary.
+[Coverage counts](coverage.json) · [Server export manifest](../exports/server/manifest.json) · [Historical catalogue](INDEX.md)
