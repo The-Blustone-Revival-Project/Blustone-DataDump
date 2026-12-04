@@ -1,5 +1,26 @@
 # ASCENSION — Transcendence, Awakened Transcendence, Overcome
 
+## Final-client Awakened Transcendence
+
+The December 4 inspection of the original ARM library identifies the Hunter Details entry conditions and both resource tables. The revival implements the operation for the existing 15 Awakening families. Eleven have named historical awakened identities. The seasonal variants 026, 034, 038 and 086 retain their existing revival assignments. Their placement in this table remains inferred.
+
+| Original client path | What it establishes |
+| --- | --- |
+| Hunter Details at ELF 0xdbe7ce–0xdbe816 and 0xdc2bc0–0xdc2d3c | The caller passes rank, ordinary count, awakened count, Awakening step and the current reference lookup. With a positive step, matching reference, three ordinary tiers and fewer than three awakened tiers, the button selects action 5. Before the third ordinary tier, an eligible awakened Hunter can still use the ordinary action. |
+| Action dispatch at 0xdbd690 and scene construction at 0xe9ac0c | Action 5 opens scene 0xa5. The scene creates the awakened picker and calls AdjustByHunter. The picker loads SR_ENHANCE/8_EN_TRCNDNCE/1_TRCNDNCE. |
+| Picker at 0xb79158–0xb79166 and 0xb79d48–0xb79e9a | The quote uses the target’s reference ID and current awakened count plus one. The source list checks for an unawakened instance with the same character-family string and a different instance ID. |
+| Confirmation at 0xb78e1a, 0xb78e90 and 0xb78edc | The client checks the selected partner count against src_card_cnt, inventory against item_list and wallet against gold. It sends the new absolute target_cnt and selected source IDs. An empty vector serializes as JSON null. |
+| Response at 0x853d10–0x8540a8 | The client retains ordinary Transcendence, sets the awakened count and removes the selected Hunters. The response supplies absolute gold, deck settings, quests and item debits. The stat calculator adds the selected ordinary and awakened percentage rows. |
+
+The original ARM Thumb button and cost instructions match the retained lab APK byte for byte. An isolated CPU run supplied all 48 combinations of Awakening steps 1–3, ordinary counts 0–3 and awakened counts 0–3 at rank five with a matching Awakening reference. The instructions selected ordinary action 4 until the third ordinary tier, awakened action 5 while an awakened tier remained and completed action 6 at the cap. Nine partner-count comparisons and nine Rupee comparisons also passed, including a zero-partner bill and exact payment. The run covered the decision code without launching the UI.
+
+The original and retained lab APK UI databases contain matching XML bytes for the picker and its two result layouts. The picker is 5,296 bytes with SHA-256 d748b72761a5e9a25e65a2613cba70a75b4cef40f0aa1593ee01ac33620405c2. The result layouts are 6,054 and 5,947 bytes. Their 19 unique resource names resolve in N002, UI_TUTO, UI_ITEM, UI_ENHANCE_NEW, MP4_TITLE, MOTION and SND1. All seven installed packages match their APK counterparts by SHA-256. Android rendering and playback still require a completed native transaction.
+
+The revival’s prices, cumulative bonuses and limited-Hunter substitution are published in the economy model. Ordinary Captain copies appear as Transcendence ingredients in archived 2017 material. The current ten-My-Trace route for obtaining one is authored. That early account supplies no prices for final-client Awakened Transcendence. [Economy model](../balance/economy-model.json) · [Archived Captain ingredient report](../hunters/base-stats-visual-hunt/manual-scrapes-2026-10-14/batch-05-hits.md)
+
+## Earlier reconstruction
+
+
 Content-domain research spec. Read-only. Tags per `AGENTS.md` §15.
 
 ---

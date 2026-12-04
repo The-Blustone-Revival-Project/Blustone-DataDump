@@ -176,9 +176,7 @@ Selene is Ice → Lightning). That is a costume quirk, not an error.
 
 ### 3.5 Non-card rows (8)
 
-`901`–`904`, `912`–`914`, `x914` have empty `SUMMARY`, empty gear, **zero**
-`SKILL_REF_RO` rows and no art. They are trainer-NPC placeholders and Transcendence
-Ticket item strings; the `?` is an unreplaced localisation token.
+These eight rows fall outside the ordinary playable roster. The original English `TITLE` and `VICTORY` entries identify 901–904 as one- through four-star Trainers that can substitute for Hunters in training and advancement. The first and third portraits are in the aggregate `C010_Q.jet`. The second is in `C902.jet`. The original fourth portrait remains unknown. IDs 912–914 and x914 belong to the Transcendence Ticket group. [Character table](../../sources/client-tables/reference/CHAR_STR.json) · [Trainer artwork](../balance/icon-assignments.md)
 
 **Candidate lead for `AGENTS.md` §16.6 item 2** (the five masked
 `SRCard.cpp(731)` assertions): if `/reference/GetCard` publishes all 121 rows, five
