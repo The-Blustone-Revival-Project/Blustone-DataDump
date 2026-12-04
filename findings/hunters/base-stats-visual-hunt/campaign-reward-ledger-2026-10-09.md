@@ -157,6 +157,11 @@ witness.
 
 ## 1.3 ⚠ CONFLICT — what the 30-star reward is
 
+**Translation correction (2026-11-19).** In the retained Korean capture, the
+phrase `만다나 의뢰서` means Manda or recruitment requests. The earlier
+Mandaring commission gloss below is superseded. The exact Snowfield
+reward and the disagreement with the English account remain unresolved.
+
 | source | locale | capture / revision | date | claim |
 |---|---|---|---|---|
 | `vsfan Expedition_Area` ×3 captures | **EN** | `oldid=3233` | 2019-08-26 / 10-20 / 12-14 | 30 stars → **the region's hunter** |

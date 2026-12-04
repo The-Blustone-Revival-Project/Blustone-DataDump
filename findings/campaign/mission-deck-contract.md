@@ -65,7 +65,9 @@ The particular original business refusal codes are unknown.
 value already extracted from the response. It supports an array of rows,
 each carrying **type** and **inst_id_1..inst_id_5**. Its array branch iterates
 numeric row indices (`0xb67f6e..0xb67f7e`), reads type, creates the DECK_CASE
-map, and reads all five slot fields:
+map, and reads four slots for ordinary case 1. The fifth field is
+read only for cases 4 and 5 in both the array and object branches.
+The replica can still publish the five-field row:
 
 ```json
 [
@@ -80,6 +82,9 @@ inst_id_5 `0xb683c0`. The single-record object branch separately reads the
 same fields at `0xb6846a`, `0xb684da`, `0xb6854a`, `0xb685ba`, `0xb68632`.
 The parsed array variant goes to `SetDeckInfo(DECK_INFO)` at `0xb68424`; the
 single-record variant calls `SetDeckInfo(case,vector)` at `0xb686a2`.
+The fifth lookup is behind `(type | 1) == 5` in both branches, as
+shown in `sources/native/revival/native-deck-setting.txt`. The fifth
+field's presence in the row is independent of the native slot count.
 
 **Correction to current state.ts partyDeck comment:** `/mission/Start` having
 only deck_inst_id_1..4 does not justify removing **inst_id_5 from lobby deck**.

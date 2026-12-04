@@ -85,15 +85,20 @@ def later_snowfields_rows():
         }
 
 def build_followup_observations():
-    source = 'findings/gameplay/balance-observations-2026-11-23.json'
-    records = load(source)
-    for index, row in enumerate(records):
-        row['provenance'] = provenance(source, f'/{index}', 'COMMUNITY-SOURCED')
-        for ref in row['sources']:
-            if 'transcript_path' in ref:
-                ref['provenance'] = provenance(ref['transcript_path'], f"line:{ref['transcript_line']}", 'COMMUNITY-SOURCED')
-            elif 'document' in ref:
-                ref['provenance'] = provenance(ref['document'], ref['locator'], 'RECOVERED')
+    records = []
+    for source in ('findings/gameplay/balance-observations-2026-11-23.json',
+                   'findings/campaign/opening-party-strength-2026-12-04.json',
+                   'findings/campaign/snowfields-opponents-2026-12-04.json',
+                   'findings/campaign/later-expedition-observations.json',
+                   'findings/gameplay/hunter-search-results.json'):
+        for index, row in enumerate(load(source)):
+            row['provenance'] = provenance(source, f'/{index}', 'COMMUNITY-SOURCED')
+            for ref in row['sources']:
+                if 'transcript_path' in ref:
+                    ref['provenance'] = provenance(ref['transcript_path'], f"line:{ref['transcript_line']}", 'COMMUNITY-SOURCED')
+                elif 'document' in ref:
+                    ref['provenance'] = provenance(ref['document'], ref['locator'], 'RECOVERED')
+            records.append(row)
     save('datasets/gameplay/balance-observations.json', records, newline='\n')
 
 def main():
