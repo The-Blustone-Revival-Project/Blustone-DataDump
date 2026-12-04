@@ -81,7 +81,14 @@ def main():
  if out.exists():raise SystemExit('Snapshot already exists; choose the next same-day revision')
  datasets={name:load(ROOT/path) for name,path in DATASETS.items()}
  previous=load(args.previous_json) if args.previous_json else None
+ balance_paths=sorted((ROOT/'findings/balance').glob('*.json'))
+ if not balance_paths:raise ValueError('No playable balance tables found')
+ balance={path.stem:load(path) for path in balance_paths}
  changes=compare(datasets,previous)
+ def balance_records(tables):
+  return [{'id':name,'contents':value} for name,value in tables.items()]
+ changes.update(compare({'playable_balance_tables':balance_records(balance)},
+   {'datasets':{'playable_balance_tables':balance_records((previous or {}).get('playable_balance',{}))}}))
  derivations=load_derivations()
  changes.update(compare(derivations,{'datasets':previous.get('derivations',{}) if previous else {}}))
  coverage=load(ROOT/'catalog/coverage.json')
@@ -105,6 +112,8 @@ def main():
  changes.update(compare({'curated_source_tables':indexed_tables(curated)},
    {'datasets':{'curated_source_tables':indexed_tables(previous.get('curated_source_tables',[]))}} if previous else None))
  sources=[{'path':path,'sha256':digest((ROOT/path).read_bytes()),'records':len(datasets[name])} for name,path in DATASETS.items()]
+ for path in balance_paths:
+  sources.append({'path':path.relative_to(ROOT).as_posix(),'sha256':digest(path.read_bytes())})
  observation_sources={row['provenance']['path'] for name in ('snowfields_gameplay','hunter_level_one_panels','historical_market_quotes') for row in datasets[name]}
  observation_sources.update(row['transcript_path'] for row in datasets['historical_market_quotes'])
  followup=datasets['balance_followup']
@@ -116,7 +125,7 @@ def main():
   sources.append({'path':rel,'sha256':digest((ROOT/rel).read_bytes())})
  snapshot={'format_version':1,'version':version,'as_of':as_of,'timezone':'Asia/Jerusalem',
            'previous_version':previous.get('version') if previous else None,'coverage':coverage,
-           'changes':changes,'datasets':datasets,'derivations':derivations,'curated_source_tables':curated,'sources':sources,
+           'changes':changes,'playable_balance':balance,'datasets':datasets,'derivations':derivations,'curated_source_tables':curated,'sources':sources,
            'limitations':['As-of date describes this research snapshot, not original game version or observation date.',
              'Historical 2019 observations do not establish unequipped final-version base stats.',
              'At-draw state is unverified for all 62 Tier A archive tuples. Dependent estimates inherit that uncertainty.',
@@ -127,14 +136,19 @@ def main():
   links=[]
   for ref in row['sources']:
    if 'url' in ref:
-    links.append(f"[Footage {len(links)+1}]({ref['url']})")
-   elif 'image_id' in ref:
-    links.append(f"[Image {ref['image_id']}]({link(ref['transcript_path'])}#L{ref['transcript_line']})")
+    label='Archived source' if 'revision' in ref else 'Source'
+    links.append(f"[{label} {len(links)+1}]({ref['url']})")
+   elif 'transcript_path' in ref:
+    label=f"Image {ref['image_id']}" if 'image_id' in ref else 'Screenshot transcription'
+    links.append(f"[{label}]({link(ref['transcript_path'])}#L{ref['transcript_line']})")
    else:
     links.append(f"[Original record]({link(ref['document'])})")
   return ' · '.join(links)
  stats=[f'# BLUSTONE Stats — {version}',f'\nResearch snapshot as of **{as_of} (Asia/Jerusalem)**. This date is a publication cutoff; each observation retains its own historical capture date and context.\n',
  '[Level-one Hunters](#level-one-hunters) · [Market prices](#market-prices) · [Historical profiles](#historical-hunter-profile-readings) · [Snapshot changes](#changes-since-the-previous-snapshot)\n',
+ '## Playable Blustone 2 balance\n',
+ f"BLUSTONE-Stats.json includes {len(balance)} tables under `playable_balance`, covering Hunter growth, skills, markets, Jewels, Expeditions and Guild Blitz. Dated historical observations and revival estimates retain their context. [Balance guide]({link('findings/balance/README.md')})\n",
+ table(['Table','Tagged source'],[(path.stem,f"[{path.name}]({link(path.relative_to(ROOT).as_posix())})") for path in balance_paths]),
  '## Midgard Snowfields\n',
  'Full battle HP and settled Rupees for the same party. Each area has one observed clear.\n',
  table(['Snowfields area','Captain level','Tyltyl level','Scar level','Captain HP','Tyltyl HP','Scar HP','Fuel','Collected Rupees','Footage'],
@@ -184,7 +198,7 @@ def main():
  skillgroups=_Counter((r['archetype'],r['class']) for r in derivations['skill_magnitude_estimates'])
  stats.append(table(['Skill archetype','Class','Rows'],
   [[a,c,n] for (a,c),n in sorted(skillgroups.items(),key=lambda x:(-x[1],x[0][0] or '',x[0][1] or ''))]))
- stats += ['## Monster stats and remaining gaps\n','22 art identities are catalogued; episode-table monster tuples for 22 monster res_ids are listed under Derived estimates above (12 packs anchored, 10 estimated). Expedition monster stats remain server-side and unshipped; campaign entries enumerate 50 IDs from analytics data, not recovered difficulty or AP cost.\n',
+ stats += ['## Monster stats and remaining gaps\n','22 art identities are catalogued; episode-table monster tuples for 22 monster res_ids are listed under Derived estimates above (12 packs anchored, 10 estimated). The playable balance tables include revival Expedition encounter settings; campaign entries enumerate 50 IDs from analytics data, not recovered difficulty or AP cost.\n',
            f"Detailed coverage and unresolved claims: [coverage ledger]({link('findings/hunters/base-stats-visual-hunt/coverage.md')}).\n"]
  evidence=[f'# BLUSTONE Evidence and Coverage — {version}',f'\nAs of **{as_of} (Asia/Jerusalem)**; source observation dates remain separate.\n',
  '## Evidence classes\n','- RECOVERED: original extracted record with exact file/key/chunk locator.\n- COMMUNITY-SOURCED: source-backed page/archive/screenshot claim.\n- INFERRED: explicit derivation or hypothesis.\n- INFERRED-FIXTURE: replica policy; not original-game evidence.\n- UNKNOWN: missing or unresolved.\n',
@@ -197,7 +211,7 @@ def main():
  '## Source fingerprints\n',table(['Source path','SHA-256'],[(r['path'],r['sha256']) for r in sources]),
  '## Reproduce this release\n',f'Check out tag `{version}`, run `python tools/normalize/validate-datasets.py`, then `python tools/releases/build-snapshot.py --date {as_of} --revision {args.revision} --out local/reproduced/{version}`. Use the previous release\'s BLUSTONE-Stats.json with `--previous-json` when applicable.\n',
  '## Integrity\n','SHA256SUMS.txt pins the two documents, the JSON snapshot and the release manifest. The release manifest pins every dataset source used to construct this snapshot. Private captures, cookies, saves, signing keys and raw account telemetry are excluded.\n']
- notes=f'''# Blustone DataDump {version}\n\nStats and evidence snapshot as of {as_of} (Asia/Jerusalem).\n\n## Included\n\n- **BLUSTONE-Stats.md:** repeat expedition payouts, observed combat timing, historical Hunter values, curated screenshot/equipment tables, original IDs and explicit unknowns.\n- **BLUSTONE-Evidence.md:** source classes, coverage, conflicts, source hashes and reproduction instructions.\n- **BLUSTONE-Stats.json:** all {len(datasets)} normalized datasets, derived estimate tables (113 hero at-draw rows, 100 accessory rows, 22 monster rows, 565 skill rows), curated source tables and machine-readable changes from the previous release.\n- **RELEASE-MANIFEST.json** and **SHA256SUMS.txt:** reproducibility and integrity.\n\n## Gameplay coverage\n\n- The first seven observed Snowfields victories pay 378 Rupees in total. Full battle HP readings now extend to starter level 26. The level-one Hunter table now includes the April 2019 Hermes screenshot alongside three dated video panels.\n- The market ledger records {len(datasets['historical_market_quotes'])} priced offers across {len({r['image_id'] for r in datasets['historical_market_quotes']})} dated screens, including ordinary Market lots and separate purchase screens.\n- The dataset contains {len(followup)} observations on Hunter progression, repeat expeditions, combat and Market stock. Midgard Snowfields Area 4 paid 54 Rupees on first clear and 1,098 across 20 guided dispatches. The starting Captain reached Strength 586 at one star, level 30 and 799 after advancement to two stars, level 1. Episode 13 and 15 replays show the combat clock pausing during skill animations.\n- The 62 Japanese archive tuples preserve displayed values with unknown level and gear. Their interpretation as at-draw stats is an uncalibrated estimate.\n\n## Changes\n\n{'Initial research baseline.' if not previous else 'Compared with '+previous['version']+'.'}\n\n{table(['Dataset','Added','Changed','Removed'],[(k,v['added'],v['changed'],v['removed']) for k,v in changes.items()])}\n\n## Coverage and limits\n\n121 catalogue rows /113 playable identities;22 monster identities;806 numeric historical claims;50 campaign IDs;147 Episode nodes;1070 symbolic skill records. Derived estimates carry per-row class and historical confidence; fixture rows are excluded from the payload. Conflicting jewel values and incomplete monster/base-stat evidence remain visible.\n'''
+ notes=f'''# Blustone DataDump {version}\n\nStats and evidence snapshot as of {as_of} (Asia/Jerusalem).\n\n## Included\n\n- **BLUSTONE-Stats.md:** repeat expedition payouts, observed combat timing, historical Hunter values, curated screenshot/equipment tables, original IDs and explicit unknowns.\n- **BLUSTONE-Evidence.md:** source classes, coverage, conflicts, source hashes and reproduction instructions.\n- **BLUSTONE-Stats.json:** all {len(datasets)} normalized datasets, derived estimate tables (113 hero at-draw rows, 100 accessory rows, 22 monster rows, 565 skill rows), curated source tables and machine-readable changes from the previous release.\n- **RELEASE-MANIFEST.json** and **SHA256SUMS.txt:** reproducibility and integrity.\n\n## Gameplay coverage\n\n- The first seven observed Snowfields victories pay 378 Rupees in total. Full battle HP readings now extend to starter level 26. The level-one Hunter table now includes the April 2019 Hermes screenshot alongside three dated video panels.\n- The market ledger records {len(datasets['historical_market_quotes'])} priced offers across {len({r['image_id'] for r in datasets['historical_market_quotes']})} dated screens, including ordinary Market lots and separate purchase screens.\n- The dataset contains {len(followup)} observations on Hunter progression, repeat expeditions, combat and Market stock. Midgard Snowfields Area 4 paid 54 Rupees on first clear and 1,098 across 20 guided dispatches. The starting Captain reached Strength 586 at one star, level 30 and 799 after advancement to two stars, level 1. Episode 13 and 15 replays show the combat clock pausing during skill animations.\n- The 62 Japanese archive tuples preserve displayed values with unknown level and gear. Their interpretation as at-draw stats is an uncalibrated estimate.\n\n## Playable Blustone 2 balance\n\nBLUSTONE-Stats.json includes {len(balance)} playable balance tables under `playable_balance`. They cover Hunter curves, skills, Markets, Jewels, Expeditions and Guild Blitz. The balance guide identifies historical observations and revival estimates.\n\n## Changes\n\n{'Initial research baseline.' if not previous else 'Compared with '+previous['version']+'.'}\n\n{table(['Dataset','Added','Changed','Removed'],[(k,v['added'],v['changed'],v['removed']) for k,v in changes.items()])}\n\n## Coverage and limits\n\n121 catalogue rows /113 playable identities;22 monster identities;806 numeric historical claims;50 campaign IDs;147 Episode nodes;1070 symbolic skill records. Derived estimates carry per-row class and historical confidence; fixture rows are excluded from the payload. Conflicting jewel values and incomplete monster/base-stat evidence remain visible.\n'''
  out.mkdir(parents=True)
  (out/'BLUSTONE-Stats.md').write_text('\n'.join(stats),encoding='utf-8',newline='\n')
  (out/'BLUSTONE-Evidence.md').write_text('\n'.join(evidence),encoding='utf-8',newline='\n')
