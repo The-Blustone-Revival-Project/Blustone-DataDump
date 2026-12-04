@@ -7,21 +7,28 @@ is a clean doubling series. Extract the FULL table, not the flattened text
 
 GUARD: control = the raw HTML must still contain 'Guru3 need 40 960'.
 """
+import argparse
 import html
-import json
+from pathlib import Path
 import re
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-SRC = ('C:/Users/shaha/Documents/GitHub/Blustone-DataDump/sources/community/raw/vsfan-reward-2026-10-09/Veteran_Status.html')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "source", nargs="?", type=Path,
+    default=Path(__file__).resolve().parents[2]
+    / "sources/community/raw/vsfan-reward-2026-10-09/Veteran_Status.html",
+)
+source = parser.parse_args().source
 
 
 def strip(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
-t = open(SRC, "rb").read().decode("utf-8", "replace")
+t = source.read_text(encoding="utf-8", errors="replace")
 print("control 'Guru3 need 40 960' present:", bool(re.search(r"Guru3 need 40 960", strip(t))))
 
 i = t.find("Daily Reward")

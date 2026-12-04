@@ -1,5 +1,7 @@
 # GVG numeral 3, `camp_id` / `link_camp`, and the eight-vs-five gap (2026-10-06)
 
+**December 4 correction to the camp-log response.** The original request installs a callback that reads `camp_id` and `point_list` with one scored event per row. The `point_detail` multiplication below belongs to the individual combat result. [Callback and ranking evidence](../../systems/guild-blitz.md#camp-history-and-participation-rank)
+
 **Read-only native reverse engineering.** No Ghidra project was opened. No
 `server-ts` file, fixture, test, state file, APK, seed, LevelDB, JET, catalogue,
 emulator, VM, physical phone or release was created, modified, opened or
@@ -232,9 +234,7 @@ oversight.
 `(char* dest, const char* src, const char* suffix)` helper here and in
 `QueryCampStatus` (§1.5), where the same shape is unambiguously
 `a + b`. **Confirmed reading:** `name` is a client-side derived display/lookup
-label built from `camp_id` plus a literal space. It is a `dump()` output, not a
-wire input — `gvg-reference` §1.4's warning that `" name"` must never be sent as a
-key is reinforced.
+label built from `camp_id` plus a literal space. The suffix initializes the fallback. The subsequent lookup at ELF `0x00aa2e4c` uses the separate key `name`. When supplied, the client reads its string at `0x00aa2ea6` and replaces the fallback. The leading space belongs only to the suffix. December 4 verification traced the remainder of this function.
 
 ## 1.4 **`camp_id` and `link_camp` consumer census over all of `.text` — the load-bearing result**
 

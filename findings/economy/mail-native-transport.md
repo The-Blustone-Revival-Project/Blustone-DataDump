@@ -14,6 +14,14 @@ All examined CPVMsg request maps include app_code, app_ver, market, pvid, otp. T
 
 The routes resolve atReceived ADD7f8c88, Sent7f95f8, Read7f9f40, Archive7fa89c, Unread7fe984. ClearReceivedList G7fd5e0 and ClearSentList G7fde98 both resolve `/message/RemoveSent` in the original builder (ADD7fd810/7fe0c8). This surprising original evidence must not be normalized into invented ClearReceived/ClearSent URLs. Its caller behavior needs a fresh parent decompile before implementing bulk removal.
 
+## Ordinary player mail
+
+The original composer calls `CSRMail::RequestSend` at ELF offset `0xd0b0ee`. The game wrapper calls `CSRSyncMail::ReqSend` at `0xb3c4e2` and passes the recipient and text to the platform builder at `0xf6ee9e`. The wrapper sets the item pointer and quantity to zero. The builder skips the two attachment fields at `0x7ebbdc`. Its ordinary form contains the five authentication fields plus `receiver_pvid`, `sender_pvid` and `content`. These offsets use the original ELF address space. The earlier sections use Ghidra addresses.
+
+On success, `CPVMsg::ProcessSendComplete` reads **`ret_data.id`** at ELF `0x7f1406` and `0x7f140e`. It copies the 64-bit ID to the command-8 result and reads **`content_result` from the outer envelope** at `0x7f14c6`. The text-only revival receipt supplies null there. Both folders list the same ID. Unread state belongs to the recipient. The edition’s original message-ID allocation, retention and resend policies remain unknown. The original composer supplies no client request ID.
+
+The original APK, the Instrumented APK and the Server asset agree on the UI XML database. The composer selects `SR_MAIL/MAIL_SEND_COMMON` at ELF `0xd0a08a`. Its input and send layers contain `MESSAGE_TXT` and `BTN_SEND`. At `0xd09fbe` through `0xd09fc4` the constructor supplies maximum length 400 and maximum lines 19. The edit box passes those fields to `SetMaxLength` at `0x6fcea4` and `SetMaxLine` at `0x6fceb0`. In the APK’s `classes.dex`, `RMEditBox.s` installs Android’s `InputFilter.LengthFilter` and `RMEditBox.c` sets the line display limit. The revival uses 400 UTF-16 code units for player letters. The two APKs also agree on the inspected instructions for the button, request builders and receipt. This establishes the shipped controls and their data path. Visual and keyboard behavior on Android remain open. [SDK message fields](mail-social.md) · [Folder deletion](mail-native-removal.md)
+
 ## Response envelope and empty entry
 
 **ProcessCommonGetListComplete G800690** checks CPVHTTPResponse.GetResultCode()==1 at8006c6..cc. It receives the full parsed JSON asr3, indexes **ret_data** at8006d6, then **unread_count** at8006e0 and **list** at800734. unread_count is unsigned32 and stored CPVMsg+30 at80072a. The list is indexed numerically (8008a8), with each element passed to **ParseMsgInfo G7ffd2c**; it is not a bare ret_data array or an object keyed by message ID.

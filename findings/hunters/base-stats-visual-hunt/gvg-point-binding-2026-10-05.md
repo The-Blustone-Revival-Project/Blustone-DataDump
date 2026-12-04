@@ -1,5 +1,7 @@
 # Binding the `CONTENTS15_8` 12-numeral point table to the recovered `/gvg/*` schema (2026-10-05)
 
+**December 4 correction to the camp-log response.** The original request installs a callback that reads `camp_id` and `point_list` with one scored event per row. The `point_detail` multiplication below belongs to the individual combat result. [Callback and ranking evidence](../../systems/guild-blitz.md#camp-history-and-participation-rank)
+
 **Read-only.** No `server-ts` file, fixture, test, state file, APK, seed, LevelDB,
 catalogue or emulator was created, modified, opened or executed. No Ghidra project
 access (parent-owned, locked). Exactly one file is written: this one.
@@ -593,6 +595,8 @@ is consumed as an opaque whole value with **no child keys looked up** in
 structural hiding place, and their sub-shapes are **[UNKNOWN-1]**. A `point_limit`
 field may exist inside `reward` and simply never be read by this parser (the parser
 stores the object; a consumer elsewhere may index into it).
+
+**December 4 follow-up.** The original deck handler closes the per-Hunter binding left open in this October analysis. It reads the selected camp’s first reference word into its cached floor at ELF `0xa88d62–0xa88d68` and compares an individual candidate’s CP at `0xa8c0c6–0xa8c0ce`. The _CAMP parser assigns that word from min_cp at `0xaa2f70`. The packaged warning names 4,000. [Defense field findings](../../systems/guild-blitz.md)
 
 **Falsifier for the 4000-as-`min_cp` reading:** a captured `/gvg/GetRef` whose
 `min_cp` is **not** 4000, or whose `min_cp` is 4 × 4000 = 16000 (a *team* floor)

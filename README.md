@@ -2,6 +2,8 @@
 
 Game data recovered from Blustone and Blustone 2. Start with the measurements for the system you are working on.
 
+[Playable Blustone 2 balance tables](findings/balance/README.md) cover individual Hunter growth, market stock, chapter rewards, upgrades, cosmetics and side income. Historical observations and revival estimates are labeled separately.
+
 | Game area | What you can use |
 | --- | --- |
 | [Hunters](datasets/hunters/README.md) | Level-one stat panels, starter HP through level 26, promotion, skills and equipment. |
